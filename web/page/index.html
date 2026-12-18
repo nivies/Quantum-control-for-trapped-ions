@@ -1,0 +1,147 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="fk.css">
+<div class="fk" data-read lang="es">
+
+<h1 class="fk-title" id="titulo">Estados de Fock de un ion atrapado con pulsos láser libres</h1>
+<p class="fk-lede" id="resumen">Con los tres láseres modulados libremente (protocolo P3), el ion llega a |5⟩ con P ≥ 0.999 en <b data-draw="val" data-source="tmin" data-field="T_min_us" data-where="id=n5-P3-0.999">—</b> µs. La escalera de pulsos π, con sus duraciones ajustadas al mismo umbral, necesita <b data-draw="val" data-source="tmin" data-field="T_escalera_umbral_us" data-where="id=n5-P3-0.999">—</b> µs: los pulsos libres duran un <b data-draw="val" data-source="tmin" data-field="ahorro_pct" data-where="id=n5-P3-0.999">—</b> % menos, porque solapan las bandas azul y roja en cada relevo. La mejora es modesta: con amplitud acotada y sin fase, la escalera ya está cerca del límite de velocidad. Con 40 µs, donde las formas V1–V4 del documento llegaban a P = <b data-draw="val" data-source="comparacion" data-field="Pn_documento" data-where="id=n5-P3-T40">—</b>, los pulsos libres dan P = <b data-draw="val" data-source="comparacion" data-field="Pn_libre" data-where="id=n5-P3-T40">—</b>.</p>
+
+<div class="fk-tiles" id="tiles">
+  <div class="fk-card" id="tile-n1" data-embeddable>
+    <p class="fk-k">|1⟩ · tiempo mínimo con P ≥ 0.999 (P3)</p>
+    <p class="fk-big"><span data-draw="val" data-source="tmin" data-field="T_min_us" data-where="id=n1-P3-0.999">—</span> µs</p>
+    <p class="fk-sub">Escalera ajustada a 0.999: <span data-draw="val" data-source="tmin" data-field="T_escalera_umbral_us" data-where="id=n1-P3-0.999">—</span> µs · diferencia <span data-draw="val" data-source="tmin" data-field="diferencia_pct" data-where="id=n1-P3-0.999">—</span> %</p>
+  </div>
+  <div class="fk-card" id="tile-n3" data-embeddable>
+    <p class="fk-k">|3⟩ · tiempo mínimo con P ≥ 0.999 (P3)</p>
+    <p class="fk-big"><span data-draw="val" data-source="tmin" data-field="T_min_us" data-where="id=n3-P3-0.999">—</span> µs</p>
+    <p class="fk-sub">Escalera ajustada a 0.999: <span data-draw="val" data-source="tmin" data-field="T_escalera_umbral_us" data-where="id=n3-P3-0.999">—</span> µs · diferencia <span data-draw="val" data-source="tmin" data-field="diferencia_pct" data-where="id=n3-P3-0.999">—</span> %</p>
+  </div>
+  <div class="fk-card" id="tile-n5" data-embeddable>
+    <p class="fk-k">|5⟩ · tiempo mínimo con P ≥ 0.999 (P3)</p>
+    <p class="fk-big"><span data-draw="val" data-source="tmin" data-field="T_min_us" data-where="id=n5-P3-0.999">—</span> µs</p>
+    <p class="fk-sub">Escalera ajustada a 0.999: <span data-draw="val" data-source="tmin" data-field="T_escalera_umbral_us" data-where="id=n5-P3-0.999">—</span> µs · diferencia <span data-draw="val" data-source="tmin" data-field="diferencia_pct" data-where="id=n5-P3-0.999">—</span> %</p>
+  </div>
+</div>
+
+<div class="fk-card" id="card-infid" data-embeddable>
+  <h2 class="fk-h2">Error 1 − Pₙ frente a la duración total T</h2>
+  <p class="fk-note">Líneas continuas: pulsos libres de este estudio. Discontinuas: la mejor de las formas V1–V4 del documento en su rejilla de 5 a 80 µs. Línea vertical punteada: duración de la escalera completa de pulsos π de ese protocolo (Pₙ = 1). El optimizador para al llegar a 1 − Pₙ ≈ 10⁻⁷.</p>
+  <div class="fk-ctrl">
+    <label for="sel-prot">Protocolo</label>
+    <select class="dash-select" id="sel-prot" aria-label="Protocolo">
+      <option value="P1">P1 · carrier + roja</option>
+      <option value="P2">P2 · azul + roja</option>
+      <option value="P3" selected>P3 · los tres</option>
+    </select>
+  </div>
+  <div class="fk-legend"><span><i class="fk-sw fk-sw-n1"></i>n = 1</span><span><i class="fk-sw fk-sw-n3"></i>n = 3</span><span><i class="fk-sw fk-sw-n5"></i>n = 5</span><span><i class="fk-sw"></i>pulsos libres</span><span><i class="fk-sw dash"></i>mejor V1–V4</span></div>
+  <div class="fk-box fk-chart dash-skeleton" data-draw="infid" data-source="pn_vs_t tmin" role="img" aria-label="Error 1 menos P_n en escala logarítmica frente a T, para n igual a 1, 3 y 5, pulsos libres frente a las formas del documento"></div>
+</div>
+
+<div class="fk-card" id="card-tmin" data-embeddable>
+  <h2 class="fk-h2">Tiempo mínimo para alcanzar el umbral, frente a la escalera</h2>
+  <p class="fk-note">Barras: menor T encontrado con Pₙ ≥ umbral (continuación en pasos de 0.1 µs y bisección). Marca negra: escalera secuencial ideal del mismo protocolo (un canal a la vez a Ω_max, cambios instantáneos, P1: carrier + roja; P2 y P3: azul y roja alternadas) con las duraciones de cada pulso optimizadas para el mismo umbral. Los pulsos libres llevan rampas de 0.2 µs, que les cuestan unas 0.2 µs; por eso para n = 1, donde un solo pulso π ya es óptimo, quedan por detrás.</p>
+  <div class="fk-ctrl">
+    <label for="sel-thr">Umbral</label>
+    <select class="dash-select" id="sel-thr" aria-label="Umbral de Pn">
+      <option value="0.99">Pₙ ≥ 0.99</option>
+      <option value="0.999" selected>Pₙ ≥ 0.999</option>
+      <option value="0.9999">Pₙ ≥ 0.9999</option>
+    </select>
+  </div>
+  <div class="fk-box fk-chart dash-skeleton" data-draw="tmin" data-source="tmin" role="img" aria-label="Barras horizontales del tiempo mínimo por n y protocolo, con la duración de la escalera como referencia"></div>
+</div>
+
+<div class="fk-card" id="card-pulsos" data-embeddable>
+  <h2 class="fk-h2">Pulsos óptimos en el tiempo mínimo (Pₙ ≥ 0.999)</h2>
+  <p class="fk-note">Amplitud de cada láser respecto a Ω_max = 2π × 300 kHz, constante en intervalos de 0.2 µs, con rampas de 0.2 µs al principio y al final.</p>
+  <div class="fk-ctrl">
+    <label for="sel-pn">Estado</label>
+    <select class="dash-select" id="sel-pn" aria-label="Estado objetivo">
+      <option value="1">|1⟩</option>
+      <option value="3">|3⟩</option>
+      <option value="5" selected>|5⟩</option>
+    </select>
+    <label for="sel-pp">Protocolo</label>
+    <select class="dash-select" id="sel-pp" aria-label="Protocolo de los pulsos">
+      <option value="P1">P1</option>
+      <option value="P2">P2</option>
+      <option value="P3" selected>P3</option>
+    </select>
+  </div>
+  <div class="fk-box fk-chart dash-skeleton" data-draw="pulsos" data-source="pulsos" role="img" aria-label="Amplitud de los canales carrier, azul y roja frente al tiempo"></div>
+</div>
+
+<div class="fk-card" id="card-wigner" data-embeddable>
+  <h2 class="fk-h2">Función de Wigner del oscilador al final (P3, Pₙ ≥ 0.999)</h2>
+  <p class="fk-note">Cuadraturas x = (a + a†)/√2 y p = (a − a†)/(i√2), con |x|, |p| ≤ 5. Azul: W &lt; 0, señal de estado no clásico. Debajo de cada mapa, los valores obtenidos y entre paréntesis los del estado de Fock ideal.</p>
+  <div class="fk-wig">
+    <div>
+      <div class="fk-box dash-skeleton" data-draw="wig" data-n="1" data-source="wigner" role="img" aria-label="Mapa de Wigner del estado preparado para n igual a 1"></div>
+      <p class="fk-met">|1⟩ · W(0,0) = <span data-draw="val" data-source="seleccion" data-field="W_00" data-where="id=n1-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="W_00_ideal" data-where="id=n1-P3">—</span>)<br>δ = <span data-draw="val" data-source="seleccion" data-field="delta" data-where="id=n1-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="delta_ideal" data-where="id=n1-P3">—</span>) · regiones negativas <span data-draw="val" data-source="seleccion" data-field="regiones_neg" data-where="id=n1-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="regiones_neg_ideal" data-where="id=n1-P3">—</span>)</p>
+    </div>
+    <div>
+      <div class="fk-box dash-skeleton" data-draw="wig" data-n="3" data-source="wigner" role="img" aria-label="Mapa de Wigner del estado preparado para n igual a 3"></div>
+      <p class="fk-met">|3⟩ · W(0,0) = <span data-draw="val" data-source="seleccion" data-field="W_00" data-where="id=n3-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="W_00_ideal" data-where="id=n3-P3">—</span>)<br>δ = <span data-draw="val" data-source="seleccion" data-field="delta" data-where="id=n3-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="delta_ideal" data-where="id=n3-P3">—</span>) · regiones negativas <span data-draw="val" data-source="seleccion" data-field="regiones_neg" data-where="id=n3-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="regiones_neg_ideal" data-where="id=n3-P3">—</span>)</p>
+    </div>
+    <div>
+      <div class="fk-box dash-skeleton" data-draw="wig" data-n="5" data-source="wigner" role="img" aria-label="Mapa de Wigner del estado preparado para n igual a 5"></div>
+      <p class="fk-met">|5⟩ · W(0,0) = <span data-draw="val" data-source="seleccion" data-field="W_00" data-where="id=n5-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="W_00_ideal" data-where="id=n5-P3">—</span>)<br>δ = <span data-draw="val" data-source="seleccion" data-field="delta" data-where="id=n5-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="delta_ideal" data-where="id=n5-P3">—</span>) · regiones negativas <span data-draw="val" data-source="seleccion" data-field="regiones_neg" data-where="id=n5-P3">—</span> (<span data-draw="val" data-source="seleccion" data-field="regiones_neg_ideal" data-where="id=n5-P3">—</span>)</p>
+    </div>
+  </div>
+  <div class="fk-cbar" id="wig-cbar"></div>
+  <div class="fk-cbar-l"><span>W = −1/π</span><span>0</span><span>+1/π</span></div>
+</div>
+
+<div class="fk-card" id="card-robustez" data-embeddable>
+  <h2 class="fk-h2">Sensibilidad a un error de calibración de la amplitud (P3)</h2>
+  <p class="fk-note">Mismo T para las tres soluciones (1.5 × la escalera P1, redondeado hacia arriba). «Robusto» minimiza el error medio con amplitudes escaladas por 0.98, 1 y 1.02 a la vez.</p>
+  <div class="fk-ctrl">
+    <label for="sel-rn">Estado</label>
+    <select class="dash-select" id="sel-rn" aria-label="Estado objetivo para la robustez">
+      <option value="1">|1⟩</option>
+      <option value="3">|3⟩</option>
+      <option value="5" selected>|5⟩</option>
+    </select>
+  </div>
+  <div class="fk-legend"><span><i class="fk-sw fk-sw-esc"></i>escalera de pulsos π</span><span><i class="fk-sw fk-sw-opt"></i>óptimo nominal</span><span><i class="fk-sw fk-sw-rob"></i>óptimo robusto</span></div>
+  <div class="fk-box fk-chart dash-skeleton" data-draw="rob" data-source="robustez" role="img" aria-label="Error 1 menos P_n frente al error relativo de amplitud para la escalera, el óptimo nominal y el óptimo robusto"></div>
+</div>
+
+<div class="fk-two">
+  <div class="fk-card" id="card-comparacion" data-embeddable>
+    <h2 class="fk-h2">Comparación con el documento en su rejilla</h2>
+    <p class="fk-note">Pₙ con la mejor forma V1–V4 (Cuadros 3–5) y con pulsos libres al mismo T. A 5 µs las formas del documento ganan por poco: no tienen rampas, y las de 0.2 µs de los pulsos libres les restan unas 0.2 µs efectivas cuando todo está limitado por la velocidad.</p>
+    <div class="fk-scroll">
+      <table class="fk-table" data-source="comparacion" data-row-key="id">
+        <thead><tr><th data-field="protocolo">Protocolo</th><th data-field="n">n</th><th data-field="T_us">T (µs)</th><th data-field="Pn_documento">Pₙ V1–V4</th><th data-field="Pn_libre">Pₙ libre</th><th data-field="mejora">Mejora</th></tr></thead>
+        <tbody data-draw="tcomp"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="fk-card" id="card-seleccion" data-embeddable>
+    <h2 class="fk-h2">Soluciones en el tiempo mínimo: comprobaciones</h2>
+    <p class="fk-note">Pₙ con el espacio de Fock ampliado en 30 niveles más, y con errores de amplitud (±2 %) y de η (±2 %) sin reoptimizar.</p>
+    <div class="fk-scroll">
+      <table class="fk-table" data-source="seleccion" data-row-key="id">
+        <thead><tr><th data-field="protocolo">Protocolo</th><th data-field="n">n</th><th data-field="T_us">T (µs)</th><th data-field="Pn">Pₙ</th><th data-field="Pn_N_mas_30">Pₙ (N + 30)</th><th data-field="Pn_amp_menos2">Ω −2 %</th><th data-field="Pn_amp_mas2">Ω +2 %</th><th data-field="Pn_eta_menos2">η −2 %</th><th data-field="Pn_eta_mas2">η +2 %</th></tr></thead>
+        <tbody data-draw="tsel"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<details id="metodo">
+  <summary>Método, parámetros y código</summary>
+  <ul>
+    <li>Modelo del documento: ion con qubit {g, e} y un modo de movimiento, RWA y primer orden en Lamb–Dicke, η = 0.1743, Ω_max = 2π × 300 kHz, espacio de Fock truncado en N = n + 10. Estado inicial |g, 0⟩.</li>
+    <li>Controles: amplitud de cada canal constante en intervalos de 0.2 µs, acotada a [0, Ω_max] con una sigmoide; rampas sin² de 0.2 µs al principio y al final. Sin fase.</li>
+    <li>Coste: log[(1 − Pₙ) + 10⁻⁵ R_suavidad + 10⁻³ R_fuga], con Pₙ sin fijar el estado del qubit. Gradiente exacto (GRAPE) con la derivada de la exponencial en la base propia de cada intervalo, comprobado contra diferencias finitas.</li>
+    <li>Búsqueda: L-BFGS con la escalera de pulsos π y 10 arranques aleatorios por caso, barrido en T con arranques en caliente (relleno al alargar, reescalado al acortar), P3 arrancado también desde P1 y P2, y bisección en T para el tiempo mínimo.</li>
+    <li>Las cifras de V1–V4 son las de los Cuadros 3–5 del documento; se suponen calculadas con el mismo Ω_max, lo que encaja con que P2 llegue a P₁ = 1 en 10 µs.</li>
+    <li>Código, datos y figuras: <a href="https://github.com/nivies/Quantum-control-for-trapped-ions" target="_blank" rel="noopener">github.com/nivies/Quantum-control-for-trapped-ions</a> (repositorio privado).</li>
+  </ul>
+</details>
+</div>
+<script src="fk.js"></script>
